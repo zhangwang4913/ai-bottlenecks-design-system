@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f4f1e8; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  </style>
+</helmet>
+
+<div style="font-family: 'DM Sans', sans-serif; background: #f4f1e8; color: #1c1a14; min-height: 100vh;">
+
+  <!-- ██ PAGE HEADER -->
+  <div style="background: #1c1a14; color: #f4f1e8; padding: 48px 64px; display: flex; align-items: flex-end; justify-content: space-between;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+        <div style="background: #e55a1c; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 8px; letter-spacing: 0.06em;">06.16 / 2026</div>
+        <div style="font-size: 11px; color: #6b6353; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;">Public Research</div>
+      </div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 42px; font-weight: 700; letter-spacing: 0.01em; line-height: 1;">AI Bottlenecks</div>
+      <div style="font-size: 13px; color: #6b6353; margin-top: 6px; letter-spacing: 0.02em;">The chokepoint thesis for the AI buildout.</div>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 11px; color: #6b6353; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Brand Design Template</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; color: #e55a1c;">Design System Reference</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4a4840; margin-top: 4px;">10 sections · v1.0</div>
+    </div>
+  </div>
+
+  <!-- ██ CONTENT -->
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 56px 100px;">
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 01 COLOR SYSTEM -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div style="padding-top: 72px;">
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">01 — Colors</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 32px;">Color System</div>
+
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">Core Palette</div>
+      <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 40px;">
+        <sc-for list="{{ coreColors }}" as="c" hint-placeholder-count="12">
+          <div style="border-radius: 4px; overflow: hidden; border: 1px solid #d8d2bf;">
+            <div style="height: 64px; background: {{ c.hex }};"></div>
+            <div style="padding: 10px 12px; background: #faf8f2;">
+              <div style="font-size: 11px; font-weight: 600; color: #1c1a14; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ c.name }}</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">{{ c.hex }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">Basket Category Colors</div>
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;">
+        <sc-for list="{{ basketColors }}" as="bc" hint-placeholder-count="10">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #faf8f2; border: 1px solid #e8e3d4; border-radius: 4px; border-left: 3px solid {{ bc.hex }};">
+            <div style="width: 24px; height: 24px; border-radius: 3px; background: {{ bc.hex }}; flex-shrink: 0;"></div>
+            <div>
+              <div style="font-size: 11px; font-weight: 600; color: #1c1a14; line-height: 1.3;">{{ bc.name }}</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">{{ bc.hex }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 02 TYPOGRAPHY -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">02 — Type</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 32px;">Typography Scale</div>
+
+      <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden;">
+
+        <!-- Display -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 20px 28px; background: #faf8f2; border-bottom: 1px solid #e8e3d4;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">Display</div>
+            <div style="font-size: 11px; color: #9a9080;">Major stat highlight</div>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 68px; font-weight: 700; color: #1c1a14; line-height: 1; letter-spacing: -0.02em;">+3.61<span style="font-size: 40px; opacity: 0.6;">%</span></div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">68px · 700</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">Barlow Condensed</div>
+          </div>
+        </div>
+
+        <!-- H1 -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 18px 28px; background: #faf8f2; border-bottom: 1px solid #e8e3d4;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">H1 — Section</div>
+            <div style="font-size: 11px; color: #9a9080;">Section headers</div>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 600; color: #1c1a14; letter-spacing: -0.01em;">AI Buildout Chokepoints</div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">34px · 600</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">Barlow Condensed</div>
+          </div>
+        </div>
+
+        <!-- H2 -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 18px 28px; background: #faf8f2; border-bottom: 1px solid #e8e3d4;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">H2 — Panel</div>
+            <div style="font-size: 11px; color: #9a9080;">Panel titles</div>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 600; color: #1c1a14;">Watchlist · 125 names · 15 themes</div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">22px · 600</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">Barlow Condensed</div>
+          </div>
+        </div>
+
+        <!-- Label / Nav -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 18px 28px; background: #faf8f2; border-bottom: 1px solid #e8e3d4;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">Label / Nav</div>
+            <div style="font-size: 11px; color: #9a9080;">ALL CAPS · ls 0.08em</div>
+          </div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; color: #1c1a14; letter-spacing: 0.08em; text-transform: uppercase;">WATCHLIST</div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">12px · 600</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">DM Sans</div>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 18px 28px; background: #faf8f2; border-bottom: 1px solid #e8e3d4;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">Body</div>
+            <div style="font-size: 11px; color: #9a9080;">Default prose</div>
+          </div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; color: #1c1a14; max-width: 600px; line-height: 1.5; text-wrap: pretty;">Broad melt-up: InP substrates and HBM packaging lead, power laggard despite grid bottlenecks.</div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">14px · 400</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">DM Sans</div>
+          </div>
+        </div>
+
+        <!-- Caption -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 18px 28px; background: #faf8f2; border-bottom: 1px solid #e8e3d4;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">Caption</div>
+            <div style="font-size: 11px; color: #9a9080;">Supporting text</div>
+          </div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; color: #6b6353; font-style: italic;">Avg move · 1D · SRC — Yahoo · -15M</div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">12px · 400i</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">DM Sans</div>
+          </div>
+        </div>
+
+        <!-- Data Mono -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 18px 28px; background: #faf8f2; border-bottom: 1px solid #e8e3d4;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">Data — Mono</div>
+            <div style="font-size: 11px; color: #9a9080;">Prices, changes, RSI</div>
+          </div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #1c1a14; display: flex; gap: 24px; align-items: center;">
+            <span>$653.53</span>
+            <span style="color: #1d9e5a; font-weight: 600;">+16.10%</span>
+            <span style="color: #d03a30; font-weight: 600;">-6.85%</span>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">13px · 500</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">JetBrains Mono</div>
+          </div>
+        </div>
+
+        <!-- Ticker -->
+        <div style="display: grid; grid-template-columns: 180px 1fr 220px; align-items: center; padding: 18px 28px; background: #faf8f2;">
+          <div>
+            <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; margin-bottom: 3px;">Ticker</div>
+            <div style="font-size: 11px; color: #9a9080;">Stock identifiers</div>
+          </div>
+          <div style="display: flex; gap: 20px; align-items: center;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #1c1a14; letter-spacing: 0.04em;">IQE.L</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #1c1a14; letter-spacing: 0.04em;">WDC</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #1c1a14; letter-spacing: 0.04em;">AAOI</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #1c1a14; letter-spacing: 0.04em;">WOLF</span>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6353;">13px · 700</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080; margin-top: 3px;">JetBrains Mono</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 03 NAVIGATION -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">03 — Navigation</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Top Navigation Bar</div>
+
+      <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(28,26,20,0.05);">
+        <!-- Nav bar -->
+        <div style="background: #faf8f2; height: 50px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8e3d4;">
+          <!-- Logo -->
+          <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+            <div style="background: #1c1a14; padding: 5px 10px; display: flex; align-items: center; gap: 7px; border-radius: 2px;">
+              <div style="background: #e55a1c; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px; letter-spacing: 0.04em;">06.16</div>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; color: #f4f1e8; letter-spacing: 0.02em;">AI Bottlenecks</span>
+            </div>
+            <span style="font-size: 10px; color: #9a9080; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">Public Research</span>
+          </div>
+          <!-- Nav items -->
+          <div style="display: flex; align-items: center; gap: 2px;">
+            <div style="display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 3px; background: #ece8d8;">
+              <span style="font-size: 12px;">📈</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #1c1a14;">Watchlist</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 3px;">
+              <span style="font-size: 12px;">🎨</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #6b6353;">Themes</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 3px;">
+              <span style="font-size: 12px;">📚</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #6b6353;">Stack</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 3px;">
+              <span style="font-size: 12px;">⚡</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #6b6353;">Catalysts</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 3px;">
+              <span style="font-size: 12px;">📰</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #6b6353;">Blog</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 3px;">
+              <span style="font-size: 12px;">⚡</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #6b6353;">Brief 🔔</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 3px;">
+              <span style="font-size: 12px;">🧪</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #6b6353;">ETF Lab 🔔</span>
+            </div>
+          </div>
+          <!-- Actions -->
+          <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <div style="padding: 6px 12px; border: 1px solid #d8d2bf; border-radius: 3px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; color: #6b6353; letter-spacing: 0.06em; display: flex; align-items: center; gap: 5px;">🤖 Ask AI</div>
+            <div style="background: #e55a1c; border-radius: 3px; padding: 6px 16px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 0.08em; text-transform: uppercase;">Alpha</div>
+            <div style="background: #1c1a14; border-radius: 3px; padding: 6px 14px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; color: #f4f1e8; letter-spacing: 0.06em; text-transform: uppercase;">→ Sign In</div>
+          </div>
+        </div>
+        <!-- Specs -->
+        <div style="background: #f4f1e8; padding: 10px 20px; display: flex; gap: 36px; border-top: 0;">
+          <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Height</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">50px</span></div>
+          <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Surface</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">#faf8f2</span></div>
+          <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Active tab</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">bg #ece8d8 · text #1c1a14</span></div>
+          <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Inactive</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">text #6b6353</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 04 ALERT BAR -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">04 — Alert Bar</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">News / Alert Ticker</div>
+
+      <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden;">
+        <div style="background: #faf8f2; padding: 10px 20px; border-left: 3px solid #e55a1c; display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; overflow: hidden;">
+          <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <div style="width: 7px; height: 7px; border-radius: 50%; background: #e55a1c; animation: blink 2s ease-in-out infinite;"></div>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e55a1c; white-space: nowrap;">Alpha Corner</span>
+          </div>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #1c1a14; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">InP substrates break out as AI optics chokepoint shifts from compute to interconnect</span>
+          <span style="color: #d8d2bf; flex-shrink: 0;">·</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9a9080; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;">Broad melt-up: InP/substrates and HBM packaging lead, power laggard despite grid bottlenecks</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: auto;">
+            <div style="background: #fdf0e8; border: 1px solid #e55a1c; padding: 3px 10px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #e55a1c; border-radius: 2px; white-space: nowrap;">Subscribe</div>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6b6353; white-space: nowrap;">open →</span>
+          </div>
+        </div>
+        <div style="background: #f4f1e8; padding: 10px 20px; display: flex; gap: 36px;">
+          <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Left border</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">3px solid #e55a1c</span></div>
+          <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Live dot</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">7px · #e55a1c · blink anim</span></div>
+          <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Label</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">10px · uppercase · ls 0.1em</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 05 SUMMARY STATS CARD -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">05 — Cards</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Summary Stats Card</div>
+
+      <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden; background: #faf8f2;">
+        <!-- Card header -->
+        <div style="padding: 10px 20px; background: #ece8d8; border-bottom: 1px solid #e0dbc8; display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="background: #1c1a14; color: #f4f1e8; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 2px 8px; letter-spacing: 0.08em; text-transform: uppercase;">The Book</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6b6353;">AI buildout chokepoints</span>
+            <span style="color: #d8d2bf;">·</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080;">125 names</span>
+            <span style="color: #d8d2bf;">·</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080;">15 themes</span>
+          </div>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">1D</span>
+        </div>
+        <!-- Avg Move label -->
+        <div style="padding: 7px 20px; border-bottom: 1px solid #e8e3d4; display: flex; align-items: center; gap: 7px;">
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #1d9e5a;"></div>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b6353;">Avg Move</span>
+          <span style="color: #d8d2bf;">·</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">1D</span>
+        </div>
+        <!-- Main content -->
+        <div style="padding: 24px 20px; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 40px; align-items: center;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 72px; font-weight: 700; color: #1d9e5a; line-height: 1; letter-spacing: -0.02em;">+3.61<span style="font-size: 42px; opacity: 0.65;">%</span></div>
+          <div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 7px;">📈 Lead 1D</div>
+            <div style="display: flex; align-items: center; gap: 7px;">
+              <div style="width: 6px; height: 6px; border-radius: 50%; background: #e55a1c;"></div>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #1c1a14;">IQE</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #1d9e5a;">+22.59%</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080;">IQE plc</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 7px;">📉 Laggard 1D</div>
+            <div style="display: flex; align-items: center; gap: 7px;">
+              <div style="width: 6px; height: 6px; border-radius: 50%; background: #9a9080;"></div>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #1c1a14;">SIVE</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #d03a30;">-6.85%</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080;">Sivers Semi</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 7px;">⏰ Next Catalyst</div>
+            <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+              <span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 1px;">T-60d</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6b6353;">ABF / OSAT Q2 prints, Ajinomoto…</span>
+            </div>
+          </div>
+        </div>
+        <!-- Summary text -->
+        <div style="padding: 12px 20px; border-top: 1px solid #e8e3d4; display: flex; align-items: center; gap: 14px;">
+          <div style="width: 3px; height: 36px; background: #d8d2bf; flex-shrink: 0; border-radius: 2px;"></div>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6b6353; font-style: italic; line-height: 1.5;">Broad melt-up: InP substrates and HBM packaging lead, power laggard despite grid bottlenecks</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 06 WATCHLIST TABLE -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">06 — Data Table</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Watchlist Table</div>
+
+      <!-- Module label + filter row -->
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080; font-weight: 500;">MOD.02</span>
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #1d9e5a;"></div>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1c1a14;">Watchlist</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">125/125 · 1D</span>
+        </div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">CH: 125</span>
+      </div>
+
+      <!-- Search + filter chips -->
+      <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;">
+        <div style="background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 3px; padding: 5px 12px; display: flex; align-items: center; gap: 6px; min-width: 160px;">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="4.5" cy="4.5" r="3.2" stroke="#9a9080" stroke-width="1.2"/><line x1="7.2" y1="7.2" x2="10" y2="10" stroke="#9a9080" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080;">Search...</span>
+        </div>
+        <div style="background: #1c1a14; color: #f4f1e8; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 3px; letter-spacing: 0.04em;">All</div>
+        <sc-for list="{{ basketColors }}" as="bc" hint-placeholder-count="10">
+          <div style="background: #faf8f2; border: 1px solid #e8e3d4; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #6b6353; padding: 5px 10px; border-radius: 3px; display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+            <div style="width: 5px; height: 5px; border-radius: 50%; background: {{ bc.hex }};"></div>
+            {{ bc.name }}
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Table -->
+      <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden; overflow-x: auto;">
+        <!-- Header -->
+        <div style="display: grid; grid-template-columns: 110px 1fr 140px 78px 70px 70px 46px 36px 80px; min-width: 700px; padding: 8px 18px; background: #ece8d8; border-bottom: 2px solid #d0cab6; align-items: center; gap: 0;">
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353;">Ticker</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353;">Name</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353;">Basket</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353; text-align: right;">Price</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353; text-align: right;">Day</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353; text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 3px;">1D <span style="font-size: 8px;">▼</span></div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353; text-align: center;">RSI</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353; text-align: center;">↗</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6b6353; text-align: right;">Spark</div>
+        </div>
+        <!-- Data rows -->
+        <sc-for list="{{ watchlistRows }}" as="row" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 110px 1fr 140px 78px 70px 70px 46px 36px 80px; min-width: 700px; padding: 9px 18px; background: #faf8f2; border-bottom: 1px solid #e8e3d4; border-left: 3px solid {{ row.color }}; align-items: center; gap: 0;">
+            <div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1c1a14; letter-spacing: 0.04em;">{{ row.ticker }}</div>
+              <sc-if value="{{ row.otc }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #9a9080; margin-top: 1px;">⚠ OTC</div>
+              </sc-if>
+            </div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6b6353;">{{ row.name }}</div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; color: {{ row.color }};">{{ row.basket }}</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1c1a14; text-align: right;">{{ row.price }}</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1d9e5a; text-align: right; font-weight: 600;">{{ row.day }}</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1d9e5a; text-align: right; font-weight: 600;">{{ row.period }}</div>
+            <div style="text-align: center;">
+              <span style="background: {{ row.rsiBg }}; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 2px 5px; border-radius: 2px; display: inline-block; min-width: 28px; text-align: center;">{{ row.rsi }}</span>
+            </div>
+            <div style="text-align: center; font-size: 15px; color: {{ row.trendColor }};">{{ row.trendIcon }}</div>
+            <div style="display: flex; justify-content: flex-end; align-items: center;">
+              <svg width="80" height="28" viewBox="0 0 80 32" fill="none">
+                <path d="{{ row.spark }}" stroke="{{ row.sparkColor }}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+        </sc-for>
+        <!-- Row count footer -->
+        <div style="padding: 8px 18px; background: #f4f1e8; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9a9080;">Showing 6 of 125 names</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">SRC · Yahoo · -15M</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 07 BADGES & TAGS -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">07 — Badges</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Badges &amp; Tags</div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+        <!-- Basket tags -->
+        <div style="padding: 24px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px;">
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 16px;">Basket Category Tags</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ basketColors }}" as="bc" hint-placeholder-count="10">
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; color: {{ bc.hex }}; padding: 4px 10px; background: #f4f1e8; border: 1px solid {{ bc.hex }}; border-radius: 3px;">{{ bc.name }}</div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- RSI badges -->
+        <div style="padding: 24px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px;">
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 16px;">RSI Badges — Overbought Scale</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+            <sc-for list="{{ rsiBadges }}" as="r" hint-placeholder-count="6">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+                <div style="background: {{ r.bg }}; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 4px 8px; border-radius: 2px; min-width: 38px; text-align: center;">{{ r.value }}</div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080; text-align: center;">{{ r.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status badges -->
+      <div style="padding: 24px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px;">
+        <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 16px;">Status &amp; Label Badges</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <span style="background: #1c1a14; color: #f4f1e8; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 3px 10px; letter-spacing: 0.1em; text-transform: uppercase;">The Book</span>
+          <span style="background: #e55a1c; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 3px 10px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px;">Alpha</span>
+          <span style="background: #fdf0e8; color: #e55a1c; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 3px 10px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #e55a1c; border-radius: 2px;">Alpha Corner</span>
+          <span style="background: #f4f1e8; color: #6b6353; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; padding: 3px 10px; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid #d8d2bf; border-radius: 2px;">Public Research</span>
+          <span style="background: #f4f1e8; color: #9a9080; font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 600; padding: 2px 8px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid #d8d2bf; border-radius: 2px;">⚠ OTC</span>
+          <span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 8px; letter-spacing: 0.08em; border-radius: 2px;">T-60d</span>
+          <span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 8px; letter-spacing: 0.08em; border-radius: 2px; color: #1d9e5a;">T+14d</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 08 BUTTONS & CTAs -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">08 — Buttons</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Buttons &amp; CTAs</div>
+
+      <div style="padding: 32px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
+        <!-- Primary -->
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">Primary</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
+            <div style="background: #e55a1c; border-radius: 3px; padding: 8px 20px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;">Alpha</div>
+            <div style="background: #1c1a14; border-radius: 3px; padding: 8px 20px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; color: #f4f1e8; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;">→ Sign In</div>
+          </div>
+        </div>
+        <!-- Secondary -->
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">Secondary</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
+            <div style="background: #fdf0e8; border: 1px solid #e55a1c; border-radius: 3px; padding: 7px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; color: #e55a1c; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;">Subscribe</div>
+            <div style="background: none; border: 1px solid #d8d2bf; border-radius: 3px; padding: 7px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; color: #6b6353; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer;">🤖 Ask AI</div>
+          </div>
+        </div>
+        <!-- Ghost -->
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">Ghost / Text</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #6b6353; cursor: pointer;">open →</div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #e55a1c; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;">Learn more →</div>
+            <div style="display: flex; align-items: center; gap: 5px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; color: #9a9080; cursor: pointer;">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#9a9080" stroke-width="1.2"/><line x1="7" y1="4.5" x2="7" y2="7.5" stroke="#9a9080" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="9.5" r="0.6" fill="#9a9080"/></svg>
+              Refresh
+            </div>
+          </div>
+        </div>
+        <!-- Time toggles -->
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">Time Period Toggle</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 10px;">
+            <div style="background: #1c1a14; border-radius: 2px; padding: 5px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #f4f1e8; cursor: pointer;">1D</div>
+            <div style="background: #f0ece0; border: 1px solid #d8d2bf; border-radius: 2px; padding: 5px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6353; cursor: pointer;">5D</div>
+            <div style="background: #f0ece0; border: 1px solid #d8d2bf; border-radius: 2px; padding: 5px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6353; cursor: pointer;">1M</div>
+            <div style="background: #f0ece0; border: 1px solid #d8d2bf; border-radius: 2px; padding: 5px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6353; cursor: pointer;">6M</div>
+            <div style="background: #f0ece0; border: 1px solid #d8d2bf; border-radius: 2px; padding: 5px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6353; cursor: pointer;">YTD</div>
+            <div style="background: #f0ece0; border: 1px solid #d8d2bf; border-radius: 2px; padding: 5px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6353; cursor: pointer;">1Y</div>
+            <div style="background: #f0ece0; border: 1px solid #d8d2bf; border-radius: 2px; padding: 5px 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6353; cursor: pointer;">MAX</div>
+          </div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">Active: bg #1c1a14 · text #f4f1e8<br>Default: bg #f0ece0 · border #d8d2bf</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 09 SPARKLINES -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">09 — Charts</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Sparkline Charts</div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+        <sc-for list="{{ sparklines }}" as="sp" hint-placeholder-count="4">
+          <div style="padding: 20px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px;">
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{ sp.labelColor }}; margin-bottom: 12px;">{{ sp.label }}</div>
+            <svg width="100%" height="48" viewBox="0 0 80 40" preserveAspectRatio="none">
+              <path d="{{ sp.path }}" stroke="{{ sp.color }}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">{{ sp.range }}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: {{ sp.color }};">{{ sp.change }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin-top: 14px; padding: 16px 20px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; display: flex; gap: 36px; align-items: center;">
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Size</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">80 × 28px viewBox</span></div>
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Stroke</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">1.5px · round caps/joins</span></div>
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Positive</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #1d9e5a;">#1d9e5a</span></div>
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Negative</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #d03a30;">#d03a30</span></div>
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Neutral</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">#9a9080</span></div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- 10 ICONS -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">10 — Icons</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Icon Style Guide</div>
+
+      <!-- Navigation icons -->
+      <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">Navigation Icons</div>
+      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 24px;">
+        <sc-for list="{{ navIcons }}" as="ni" hint-placeholder-count="7">
+          <div style="padding: 18px 14px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+            <span style="font-size: 22px; line-height: 1;">{{ ni.emoji }}</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b6353;">{{ ni.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- UI icons (SVG line) -->
+      <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 14px;">UI Icons — 16px line weight 1.3px</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{ uiIcons }}" as="ui" hint-placeholder-count="8">
+          <div style="padding: 14px 18px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 72px;">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="{{ ui.path }}" stroke="#1c1a14" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6b6353; text-align: center; white-space: nowrap;">{{ ui.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- 11 THEME BASKET CARDS -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">11 — Theme Baskets</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Theme Basket Card</div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px;">
+
+        <!-- Lithography -->
+        <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden; background: #faf8f2; display: flex; flex-direction: column;">
+          <div style="padding: 12px 14px 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+              <span style="background: #c8791e; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px;">CH.08</span>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; color: #1d9e5a; line-height: 1;">+213.3%</span>
+            </div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; color: #1c1a14; margin-bottom: 5px;">Lithography &amp; Fab Tools</div>
+            <div style="display: flex; gap: 1px; margin-bottom: 4px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">1D</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">5D</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">1M</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">6M</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">YTD</span><span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 2px 4px; border-radius: 1px;">1Y</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">5Y</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">MAX</span>
+            </div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9a9080;">8 names · Ew basket = 100</div>
+          </div>
+          <div style="background: #141412; min-height: 100px;">
+            <svg width="100%" height="100" viewBox="0 0 300 100" preserveAspectRatio="none">
+              <defs><linearGradient id="grad-lith" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.45"></stop><stop offset="100%" stop-color="#a78bfa" stop-opacity="0.03"></stop></linearGradient></defs>
+              <path d="M0,88 C30,84 50,80 70,75 C90,70 105,74 125,66 C145,58 160,62 180,52 C200,42 215,46 235,35 C255,24 270,30 285,20 L300,14 L300,100 L0,100 Z" fill="url(#grad-lith)"></path>
+              <path d="M0,88 C30,84 50,80 70,75 C90,70 105,74 125,66 C145,58 160,62 180,52 C200,42 215,46 235,35 C255,24 270,30 285,20 L300,14" stroke="#a78bfa" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div style="padding: 8px 14px; display: flex; justify-content: space-between; border-top: 1px solid #e8e3d4;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; font-weight: 600;">↗ LRCX +293%</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">↘ TSM 105%</span>
+          </div>
+        </div>
+
+        <!-- InP & Substrates -->
+        <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden; background: #faf8f2; display: flex; flex-direction: column;">
+          <div style="padding: 12px 14px 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+              <span style="background: #c8791e; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px;">CH.07</span>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; color: #1d9e5a; line-height: 1;">+890.5%</span>
+            </div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; color: #1c1a14; margin-bottom: 5px;">InP &amp; Substrates</div>
+            <div style="display: flex; gap: 1px; margin-bottom: 4px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">1D</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">5D</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">1M</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">6M</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">YTD</span><span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 2px 4px; border-radius: 1px;">1Y</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">5Y</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">MAX</span>
+            </div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9a9080;">7 names · Ew basket = 100</div>
+          </div>
+          <div style="background: #141412; min-height: 100px;">
+            <svg width="100%" height="100" viewBox="0 0 300 100" preserveAspectRatio="none">
+              <defs><linearGradient id="grad-inp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#818cf8" stop-opacity="0.03"></stop></linearGradient></defs>
+              <path d="M0,96 C30,95 50,94 70,93 C90,92 110,93 130,91 C150,89 165,90 185,86 C205,80 220,83 240,74 C255,60 268,46 282,26 L300,8 L300,100 L0,100 Z" fill="url(#grad-inp)"></path>
+              <path d="M0,96 C30,95 50,94 70,93 C90,92 110,93 130,91 C150,89 165,90 185,86 C205,80 220,83 240,74 C255,60 268,46 282,26 L300,8" stroke="#818cf8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div style="padding: 8px 14px; display: flex; justify-content: space-between; border-top: 1px solid #e8e3d4;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; font-weight: 600;">↗ AXTI +4572%</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">↘ MTSI 193%</span>
+          </div>
+        </div>
+
+        <!-- Photonics / CPO -->
+        <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden; background: #faf8f2; display: flex; flex-direction: column;">
+          <div style="padding: 12px 14px 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+              <span style="background: #1a8c8a; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px;">CH.36</span>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; color: #1d9e5a; line-height: 1;">+500.5%</span>
+            </div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; color: #1c1a14; margin-bottom: 5px;">Photonics / CPO</div>
+            <div style="display: flex; gap: 1px; margin-bottom: 4px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">1D</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">5D</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">1M</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">6M</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">YTD</span><span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 2px 4px; border-radius: 1px;">1Y</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">5Y</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9a9080; padding: 2px 4px;">MAX</span>
+            </div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9a9080;">16 names · Ew basket = 100</div>
+          </div>
+          <div style="background: #141412; min-height: 100px;">
+            <svg width="100%" height="100" viewBox="0 0 300 100" preserveAspectRatio="none">
+              <defs><linearGradient id="grad-phot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"></stop><stop offset="100%" stop-color="#22d3ee" stop-opacity="0.03"></stop></linearGradient></defs>
+              <path d="M0,92 C25,90 45,88 65,84 C85,80 100,82 120,77 C140,72 158,75 178,66 C198,56 212,60 232,48 C250,35 268,38 285,24 L300,16 L300,100 L0,100 Z" fill="url(#grad-phot)"></path>
+              <path d="M0,92 C25,90 45,88 65,84 C85,80 100,82 120,77 C140,72 158,75 178,66 C198,56 212,60 232,48 C250,35 268,38 285,24 L300,16" stroke="#22d3ee" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div style="padding: 8px 14px; display: flex; justify-content: space-between; border-top: 1px solid #e8e3d4;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; font-weight: 600;">↗ SIVE.ST +2034%</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">↘ FN 136%</span>
+          </div>
+        </div>
+
+      </div>
+      <div style="padding: 12px 20px; background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; display: flex; gap: 32px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Chart bg</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">#141412</span></div>
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Area fill</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">basket-color 45%→3% vertical gradient</span></div>
+        <div style="display: flex; gap: 6px; align-items: center;"><span style="font-size: 10px; color: #9a9080; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Line</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6b6353;">1.5px stroke · vivid basket tones on dark</span></div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- 12 STACK HERO + LAYER CARD -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">12 — Stack</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 32px;">Stack Hero &amp; Layer Card</div>
+
+      <!-- Hero -->
+      <div style="padding: 40px 0 32px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+          <span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 2px;">MOD.ST / The Stack</span>
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #1d9e5a; animation: blink 2s ease-in-out infinite;"></div>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; color: #1d9e5a; letter-spacing: 0.07em; text-transform: uppercase;">Live</span>
+          </div>
+          <span style="color: #d8d2bf;">·</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">125 Live · 105↑ · 19↓</span>
+        </div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 68px; font-weight: 700; color: #1c1a14; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 14px;">
+          From <span style="font-family: 'Lora', serif; font-style: italic; color: #e55a1c; font-weight: 400;">silicon</span> to <span style="font-family: 'Lora', serif; font-style: italic; color: #e55a1c; font-weight: 400;">data center.</span>
+        </div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #6b6353; max-width: 520px; line-height: 1.6; margin-bottom: 20px;">Every physical layer the AI buildout has to pass through, top to bottom. 125 listed names mapped across 14 chokepoints — atoms at the surface, compute at the floor.</p>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: #faf8f2; border: 1px solid #e8e3d4; border-radius: 20px;"><div style="width: 5px; height: 5px; border-radius: 50%; background: #9a9080;"></div><span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6353;">#01 Rare Earths 5</span></div>
+          <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: #faf8f2; border: 1px solid #e8e3d4; border-radius: 20px;"><div style="width: 5px; height: 5px; border-radius: 50%; background: #c8791e;"></div><span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6353;">#02 InP &amp; Substrates 7</span></div>
+          <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: #faf8f2; border: 1px solid #e8e3d4; border-radius: 20px;"><div style="width: 5px; height: 5px; border-radius: 50%; background: #a78bfa;"></div><span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6353;">#03 Lithography &amp; Fab Tools 8</span></div>
+          <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: #faf8f2; border: 1px solid #e8e3d4; border-radius: 20px;"><div style="width: 5px; height: 5px; border-radius: 50%; background: #e55a1c;"></div><span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6353;">#04 Custom Silicon 6</span></div>
+          <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: #faf8f2; border: 1px solid #e8e3d4; border-radius: 20px;"><div style="width: 5px; height: 5px; border-radius: 50%; background: #cc4080;"></div><span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6353;">#05 Memory Supercycle 5</span></div>
+          <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: #faf8f2; border: 1px solid #e8e3d4; border-radius: 20px;"><div style="width: 5px; height: 5px; border-radius: 50%; background: #0e8eb8;"></div><span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6353;">#06 HBM / Packaging 27</span></div>
+        </div>
+      </div>
+
+      <!-- Layer card -->
+      <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden; background: #faf8f2; display: flex; position: relative;">
+        <div style="position: absolute; right: 24px; top: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 88px; font-weight: 700; color: #eae6d8; line-height: 1; pointer-events: none; user-select: none;">01</div>
+        <!-- Left panel -->
+        <div style="width: 280px; flex-shrink: 0; border-right: 1px solid #e8e3d4; padding: 20px 24px; border-left: 3px solid #c8791e; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <div style="width: 28px; height: 28px; background: #fdf0e8; border: 1px solid #e8d4c0; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px;">⚗️</div>
+              <div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080;">Layer · 01 / 14</div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6b6353;">Atoms</div>
+              </div>
+              <span style="margin-left: auto; background: #fdf0e8; color: #e55a1c; border: 1px solid #e8d4c0; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px;">+0.78%</span>
+            </div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; color: #1c1a14; margin-bottom: 8px;">Rare Earths</div>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6b6353; line-height: 1.5; text-wrap: pretty;">Gallium, germanium, antimony, neodymium — the rare ex-China inputs every compound semi and magnet starts from.</div>
+          </div>
+          <div style="margin-top: 18px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080;">Conviction Mix</span><span style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080;">5 Names</span></div>
+            <div style="height: 5px; border-radius: 3px; background: #e8e3d4; overflow: hidden; display: flex; margin-bottom: 7px;"><div style="width: 20%; background: #e55a1c;"></div><div style="width: 20%; background: #c8a04a;"></div><div style="width: 60%; background: #8ab8d4;"></div></div>
+            <div style="display: flex; gap: 10px;">
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6b6353; display: flex; align-items: center; gap: 3px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #e55a1c; display: inline-block;"></span> High 1</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6b6353; display: flex; align-items: center; gap: 3px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #c8a04a; display: inline-block;"></span> Med-High 1</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6b6353; display: flex; align-items: center; gap: 3px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8ab8d4; display: inline-block;"></span> Medium 3</span>
+            </div>
+          </div>
+        </div>
+        <!-- Right: ticker cards -->
+        <div style="flex: 1; padding: 16px 20px; position: relative; z-index: 1;">
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 10px;">5 Names</div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+            <div style="background: #f4f1e8; border: 1px solid #e8e3d4; border-radius: 4px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between;"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1c1a14;">MP</div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080;">MP Materials</div></div><div style="display: flex; align-items: center; gap: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; font-weight: 600;">+1.2%</span><span style="color: #9a9080;">→</span></div></div>
+            <div style="background: #f4f1e8; border: 1px solid #e8e3d4; border-radius: 4px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between;"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1c1a14;">ALOY</div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080;">Alloys</div></div><div style="display: flex; align-items: center; gap: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; font-weight: 600;">+1.2%</span><span style="color: #9a9080;">→</span></div></div>
+            <div style="background: #f4f1e8; border: 1px solid #e8e3d4; border-radius: 4px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between;"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1c1a14;">LYC.AX</div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080;">Lynas Rare Earths</div></div><div style="display: flex; align-items: center; gap: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; font-weight: 600;">+0.6%</span><span style="color: #9a9080;">→</span></div></div>
+            <div style="background: #f4f1e8; border: 1px solid #e8e3d4; border-radius: 4px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between;"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1c1a14;">ILU.AU</div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080;">Iluka Resources</div></div><div style="display: flex; align-items: center; gap: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; font-weight: 600;">+2.6%</span><span style="color: #9a9080;">→</span></div></div>
+            <div style="background: #f4f1e8; border: 1px solid #e8e3d4; border-radius: 4px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between;"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1c1a14;">TMC</div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080;">The Metals Company</div></div><div style="display: flex; align-items: center; gap: 4px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #d03a30; font-weight: 600;">-1.7%</span><span style="color: #9a9080;">→</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- 13 STOCK DETAIL -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">13 — Stock Detail</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Stock Detail View</div>
+
+      <div style="border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden;">
+        <!-- Header row -->
+        <div style="padding: 14px 24px; background: #faf8f2; border-bottom: 1px solid #e8e3d4; display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #1c1a14;">LITE</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: #6b6353;">Lumentum</span>
+            <span style="background: #e55a1c; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 2px; letter-spacing: 0.06em;">HIGH</span>
+            <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 5px; height: 5px; border-radius: 50%; background: #8648c8;"></div><span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #8648c8; font-weight: 600;">Photonics / CPO</span></div>
+          </div>
+          <div style="text-align: right; flex-shrink: 0;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #1c1a14; line-height: 1;">$957.24</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1d9e5a; font-weight: 600;">+3.87% today</div>
+          </div>
+        </div>
+        <!-- Two-column body -->
+        <div style="display: grid; grid-template-columns: 1fr 400px; min-height: 400px;">
+          <!-- Left: chart + AI chat -->
+          <div style="border-right: 1px solid #e8e3d4; display: flex; flex-direction: column;">
+            <!-- Price + time toggles -->
+            <div style="padding: 14px 24px 10px; background: #faf8f2; border-bottom: 1px solid #e8e3d4; display: flex; align-items: center; justify-content: space-between;">
+              <div><div style="font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 700; color: #1c1a14; line-height: 1;">$957.24</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1d9e5a; margin-top: 2px;">+1060.78% · 1Y</div></div>
+              <div style="display: flex; gap: 2px; flex-shrink: 0;">
+                <div style="padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">1D</div><div style="padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">5D</div><div style="padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">1M</div><div style="padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">6M</div><div style="padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">YTD</div><div style="background: #1c1a14; color: #f4f1e8; padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; border-radius: 2px;">1Y</div><div style="padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">5Y</div><div style="padding: 4px 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">MAX</div>
+              </div>
+            </div>
+            <!-- Dark chart -->
+            <div style="background: #141412;">
+              <svg width="100%" height="150" viewBox="0 0 600 150" preserveAspectRatio="none">
+                <defs><linearGradient id="grad-stock" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d9e5a" stop-opacity="0.3"></stop><stop offset="100%" stop-color="#1d9e5a" stop-opacity="0.02"></stop></linearGradient></defs>
+                <path d="M0,145 C40,143 70,142 110,141 C150,140 175,142 210,140 C245,138 268,139 300,136 C332,133 352,135 380,130 C408,125 425,128 450,120 C472,113 485,117 505,108 C522,100 534,105 548,93 C560,82 568,88 578,74 L600,58 L600,150 L0,150 Z" fill="url(#grad-stock)"></path>
+                <path d="M0,145 C40,143 70,142 110,141 C150,140 175,142 210,140 C245,138 268,139 300,136 C332,133 352,135 380,130 C408,125 425,128 450,120 C472,113 485,117 505,108 C522,100 534,105 548,93 C560,82 568,88 578,74 L600,58" stroke="#1d9e5a" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <!-- Stats bar -->
+            <div style="padding: 10px 24px; background: #faf8f2; border-top: 1px solid #e8e3d4; border-bottom: 1px solid #e8e3d4; display: flex; gap: 40px;">
+              <div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #9a9080; margin-bottom: 2px;">1Y High</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #1c1a14;">$1053.09</div></div>
+              <div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #9a9080; margin-bottom: 2px;">1Y Low</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #1c1a14;">$85.78</div></div>
+              <div><div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #9a9080; margin-bottom: 2px;">Bars</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #1c1a14;">251</div></div>
+            </div>
+            <!-- AI chat -->
+            <div style="padding: 16px 24px; background: #f4f1e8; flex: 1;">
+              <div style="background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; padding: 14px 16px;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;"><span style="font-size: 14px;">🤖</span><span style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #1c1a14;">Ask AI Bottlenecks about LITE</span></div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080; margin-bottom: 10px;">Grounded in the thesis, live quotes, and supply-chain context.</div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                  <div style="flex: 1; background: #f4f1e8; border: 1px solid #d8d2bf; border-radius: 4px; padding: 7px 12px; font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080;">e.g. What would break the bull case on LITE?</div>
+                  <div style="background: #1c1a14; color: #f4f1e8; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center;">↗</div>
+                </div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #9a9080; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;">Or try</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                  <span style="background: #f4f1e8; border: 1px solid #d8d2bf; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #6b6353; padding: 4px 10px; border-radius: 3px;">What chokepoint does LITE sit on?</span>
+                  <span style="background: #f4f1e8; border: 1px solid #d8d2bf; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #6b6353; padding: 4px 10px; border-radius: 3px;">Bull and bear case for LITE</span>
+                  <span style="background: #f4f1e8; border: 1px solid #d8d2bf; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #6b6353; padding: 4px 10px; border-radius: 3px;">Map the supply chain around LITE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Right: thesis + bull/bear + triggers -->
+          <div style="padding: 20px 22px; background: #faf8f2; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;">
+            <div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080; margin-bottom: 7px; display: flex; align-items: center; gap: 6px;">Thesis <span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #d8d2bf; font-weight: 400;">refreshed 6/30/2026</span></div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #1c1a14; line-height: 1.6; text-wrap: pretty;">Lumentum supplies EML laser chips, pluggable transceivers and OCS for AI data-center optics, sitting squarely at the photonics/CPO supply bottleneck. Q3 FY26 revenue hit record $808.4M (+90% YoY) with Japan EML capacity fully allocated.</div>
+            </div>
+            <div style="background: #edf8f2; border: 1px solid #b8dfc8; border-radius: 4px; padding: 12px 14px;">
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1d9e5a; margin-bottom: 5px; display: flex; justify-content: space-between;"><span>Bull PT</span><span style="background: #1d9e5a; color: #fff; padding: 1px 6px; border-radius: 2px; font-size: 9px;">Live</span></div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #1c1a14; line-height: 1.5;">$1,100–1,300 by 2028 if cloud photonics sustains 80%+ growth and CPO/OCS monetize</div>
+            </div>
+            <div style="background: #fdf0ee; border: 1px solid #f0c4bc; border-radius: 4px; padding: 12px 14px;">
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #d03a30; margin-bottom: 5px; display: flex; justify-content: space-between;"><span>Bear PT</span><span style="background: #d03a30; color: #fff; padding: 1px 6px; border-radius: 2px; font-size: 9px;">Live</span></div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #1c1a14; line-height: 1.5;">$750–850 if cloud optics demand normalizes and CPO/OCS delays materialize</div>
+            </div>
+            <div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9080; margin-bottom: 8px;">⚡ Triggers</div>
+              <div style="display: flex; flex-direction: column; gap: 5px;">
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #1c1a14; display: flex; gap: 6px;"><span style="color: #1d9e5a; font-weight: 700; flex-shrink: 0;">+</span>CPO revenue ramp Q4 FY26 exceeds $50M quarterly</div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #1c1a14; display: flex; gap: 6px;"><span style="color: #1d9e5a; font-weight: 700; flex-shrink: 0;">+</span>OCS design wins with hyperscalers announced</div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #1c1a14; display: flex; gap: 6px;"><span style="color: #1d9e5a; font-weight: 700; flex-shrink: 0;">+</span>EML capacity expansion &gt;50% by Dec Q 2026</div>
+                <div style="height: 1px; background: #e8e3d4; margin: 2px 0;"></div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080; display: flex; gap: 6px;"><span style="color: #d03a30; font-weight: 700; flex-shrink: 0;">—</span>Cloud optics demand slowdown &lt;30% YoY</div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080; display: flex; gap: 6px;"><span style="color: #d03a30; font-weight: 700; flex-shrink: 0;">—</span>Competitive EML capacity from II-VI, Broadcom</div>
+                <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080; display: flex; gap: 6px;"><span style="color: #d03a30; font-weight: 700; flex-shrink: 0;">—</span>Guidance misses $1B quarterly run-rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #d8d2bf; margin: 64px 0;"></div>
+
+    <!-- 14 CATALYST TIMELINE -->
+    <div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e55a1c; margin-bottom: 6px;">14 — Catalysts</div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 600; margin-bottom: 24px;">Catalyst Timeline &amp; Countdown</div>
+
+      <div style="display: grid; grid-template-columns: 300px 1fr; gap: 16px;">
+        <!-- T-Minus widget -->
+        <div style="background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div style="background: #e55a1c; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 4px 14px; border-radius: 20px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 22px;">T-Minus · Critical</div>
+          <div style="position: relative; width: 96px; height: 96px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center;">
+            <svg width="96" height="96" viewBox="0 0 100 100" style="position: absolute; top: 0; left: 0; transform: rotate(-90deg);">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#e8e3d4" stroke-width="5"></circle>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#e55a1c" stroke-width="5" stroke-dasharray="145 264" stroke-dashoffset="0" stroke-linecap="round"></circle>
+            </svg>
+            <span style="font-size: 20px; position: relative; z-index: 1;">🔥</span>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 52px; font-weight: 700; color: #1c1a14; line-height: 1; margin-bottom: 3px;">164<span style="font-size: 26px; color: #6b6353; font-weight: 600;">d</span></div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a9080; margin-bottom: 12px; line-height: 1.4;">until China Ga/Ge/Sb<br>expiry: Nov 27 2026</div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 600; color: #1c1a14; margin-bottom: 6px;">The Strait of AXTI v2.0</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6b6353; line-height: 1.5; margin-bottom: 18px; text-wrap: pretty;">China's Ga/Ge/Sb export-control suspension expires Nov 27, 2026. The single biggest date in the chokepoint complex.</div>
+          <div style="background: #e55a1c; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; padding: 10px 20px; border-radius: 4px; width: 100%; text-align: center; letter-spacing: 0.05em;">✦ Run Scenario</div>
+        </div>
+
+        <!-- Timeline -->
+        <div style="background: #faf8f2; border: 1px solid #d8d2bf; border-radius: 6px; overflow: hidden;">
+          <div style="padding: 12px 20px; background: #ece8d8; border-bottom: 2px solid #d0cab6; display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #1c1a14; display: flex; align-items: center; gap: 6px;">📅 Catalyst Timeline</div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9a9080;">8 Ahead</span>
+          </div>
+          <div style="padding: 0 20px 20px;">
+            <!-- Aug 2026 -->
+            <div style="padding: 12px 0 4px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080;">August 2026</div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #e8e3d4;">
+              <div style="display: flex; align-items: flex-start; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #9a9080; flex-shrink: 0; margin-top: 4px;"></div>
+                <div style="flex: 1;">
+                  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                    <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #1c1a14;">ABF / OSAT Q2 prints, Ajinomoto, Unimicron, SEMCO</span>
+                    <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">Aug 15</span><span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 1px;">T-60d</span></div>
+                  </div>
+                  <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6b6353; line-height: 1.4; margin-bottom: 6px;">Watch ABF ASP commentary, Ajinomoto Functional Materials mix, KYEC capex, Ibiden capacity sell-through.</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 4px;"><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">2002.T</span><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">3037.TW</span><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">4062.T</span><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">KYEC</span></div>
+                </div>
+              </div>
+            </div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #e8e3d4;">
+              <div style="display: flex; align-items: flex-start; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #9a9080; flex-shrink: 0; margin-top: 4px;"></div>
+                <div style="flex: 1;">
+                  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                    <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #1c1a14;">AXT Q2 print, capacity doubling proof</span>
+                    <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">Aug 15</span><span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 1px;">T-60d</span></div>
+                  </div>
+                  <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6b6353; margin-bottom: 6px;">Watch InP run-rate. Lumentum CPO update window.</div>
+                  <div style="display: flex; gap: 4px;"><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">AXTI</span><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">LITE</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Nov 2026 -->
+            <div style="padding: 12px 0 4px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080;">November 2026</div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #e8e3d4;">
+              <div style="display: flex; align-items: flex-start; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #e55a1c; flex-shrink: 0; margin-top: 4px;"></div>
+                <div style="flex: 1;">
+                  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                    <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #1c1a14;">🔥 China Ga/Ge/Sb export-control suspension EXPIRES</span>
+                    <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">Nov 27</span><span style="background: #e55a1c; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 1px;">T-164d</span></div>
+                  </div>
+                  <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6b6353; line-height: 1.4; margin-bottom: 6px;">The single biggest date in the chokepoint complex. Re-imposition = step-function up for AXTI; permanent removal = scarcity premium compression 40–60%.</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 4px;"><span style="background: #fdf0e8; border: 1px solid #e8c8a8; color: #c8791e; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">AXTI</span><span style="background: #fdf0e8; border: 1px solid #e8c8a8; color: #c8791e; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">MTSI</span><span style="background: #fdf0e8; border: 1px solid #e8c8a8; color: #c8791e; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">COHR</span><span style="background: #fdf0e8; border: 1px solid #e8c8a8; color: #c8791e; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">LITE</span><span style="background: #fdf0e8; border: 1px solid #e8c8a8; color: #c8791e; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">MP</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Jan 2027 -->
+            <div style="padding: 12px 0 4px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080;">January 2027</div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #e8e3d4;">
+              <div style="display: flex; align-items: flex-start; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #9a9080; flex-shrink: 0; margin-top: 4px;"></div>
+                <div style="flex: 1;"><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;"><span style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #1c1a14;">NVDA Rubin Ultra + HBM4 ramp window</span><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">Jan 15</span><span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 1px;">T-213d</span></div></div></div>
+              </div>
+            </div>
+            <!-- Jun 2027 -->
+            <div style="padding: 12px 0 4px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9080;">June 2027</div>
+            <div style="padding: 10px 0;">
+              <div style="display: flex; align-items: flex-start; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #9a9080; flex-shrink: 0; margin-top: 4px;"></div>
+                <div style="flex: 1;"><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px;"><span style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #1c1a14;">HBM4E ramp + ABF undersupply inflection</span><div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">Jun 30</span><span style="background: #1c1a14; color: #f4f1e8; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 1px;">T-379d</span></div></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 4px;"><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">BESY</span><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">KLIC</span><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">CAPT</span><span style="background: #ece8d8; color: #6b6353; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 2px;">4062.T</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+    <!-- FOOTER -->
+    <!-- ─────────────────────────────────────────────────────── -->
+    <div style="margin-top: 88px; padding-top: 24px; border-top: 2px solid #1c1a14; display: flex; justify-content: space-between; align-items: flex-end;">
+      <div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: #1c1a14; display: flex; align-items: center; gap: 8px;">
+          <div style="background: #e55a1c; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px;">06.16</div>
+          AI Bottlenecks
+        </div>
+        <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9a9080; margin-top: 4px; letter-spacing: 0.06em; text-transform: uppercase;">Brand Design Template · June 2026</div>
+      </div>
+      <div style="text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end;">
+        <div style="display: flex; gap: 16px;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">Barlow Condensed</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">DM Sans</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">JetBrains Mono</span>
+          <span style="font-family: 'Lora', serif; font-style: italic; font-size: 10px; color: #9a9080;">Lora</span>
+        </div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9a9080;">14 sections · 4 fonts · 22 colors · v1.1</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rsiColor(v) {
+    if (v >= 82) return '#b01818';
+    if (v >= 74) return '#d03020';
+    if (v >= 64) return '#c45020';
+    if (v >= 54) return '#a07818';
+    return '#2e8050';
+  }
+
+  renderVals() {
+    const coreColors = [
+      { name: 'Background',    hex: '#f4f1e8' },
+      { name: 'Surface',       hex: '#faf8f2' },
+      { name: 'Surface Alt',   hex: '#ece8d8' },
+      { name: 'Border Light',  hex: '#e8e3d4' },
+      { name: 'Border',        hex: '#d8d2bf' },
+      { name: 'Border Strong', hex: '#c8c1aa' },
+      { name: 'Text Primary',  hex: '#1c1a14' },
+      { name: 'Text Secondary',hex: '#6b6353' },
+      { name: 'Text Muted',    hex: '#9a9080' },
+      { name: 'Brand Orange',  hex: '#e55a1c' },
+      { name: 'Orange Tint',   hex: '#fdf0e8' },
+      { name: 'Positive',      hex: '#1d9e5a' },
+    ];
+
+    const basketColors = [
+      { name: 'InP & Substrates',      hex: '#c8791e' },
+      { name: 'Photonics / CPO',        hex: '#8648c8' },
+      { name: 'HBM / Packaging',        hex: '#0e8eb8' },
+      { name: 'Power & Grid',           hex: '#1d9e5a' },
+      { name: 'Cooling',                hex: '#4e7a92' },
+      { name: 'Custom Silicon',         hex: '#e55a1c' },
+      { name: 'Networking / Retimers',  hex: '#1e6dd8' },
+      { name: 'Storage',                hex: '#2060e0' },
+      { name: 'Memory Supercycle',      hex: '#cc4080' },
+      { name: 'AI Cloud / Neoclouds',   hex: '#1a8c8a' },
+    ];
+
+    const rawRows = [
+      { ticker:'IQE.L', otc:false, name:'IQE plc',                  basket:'InP & Substrates',     color:'#c8791e', price:'$0.76',    day:'+22.59%', period:'+22.59%', rsi:77, trend:'up',      spark:'M0,30 C12,24 22,26 34,18 C46,10 58,7 68,4 L80,1' },
+      { ticker:'WDC',   otc:false, name:'Western Digital',           basket:'Storage',              color:'#2060e0', price:'$653.53',  day:'+16.10%', period:'+16.10%', rsi:80, trend:'up',      spark:'M0,28 C10,22 20,24 34,14 C46,7 60,5 70,3 L80,1' },
+      { ticker:'AXTI',  otc:false, name:'AXT Inc.',                  basket:'InP & Substrates',     color:'#c8791e', price:'$110.74',  day:'+13.95%', period:'+13.95%', rsi:62, trend:'up',      spark:'M0,26 C10,22 20,26 32,18 C44,13 56,11 66,8 L80,5' },
+      { ticker:'WOLF',  otc:true,  name:'Wolfspeed, Inc.',           basket:'Power & Grid',         color:'#1d9e5a', price:'$49.09',   day:'+13.79%', period:'+13.79%', rsi:57, trend:'neutral', spark:'M0,20 C12,22 20,18 30,22 C42,18 56,14 66,12 L80,10' },
+      { ticker:'AAOI',  otc:false, name:'Applied Optoelectronics',   basket:'Photonics / CPO',      color:'#8648c8', price:'$191.55',  day:'+13.31%', period:'+13.31%', rsi:69, trend:'up',      spark:'M0,28 C10,24 22,20 34,22 C46,14 58,10 68,6 L80,3' },
+      { ticker:'NBIS',  otc:true,  name:'Nebius',                    basket:'AI Cloud / Neoclouds', color:'#1a8c8a', price:'$260.07',  day:'+11.93%', period:'+11.93%', rsi:77, trend:'up',      spark:'M0,30 C12,25 22,22 36,24 C48,16 60,12 70,8 L80,4' },
+    ];
+
+    const watchlistRows = rawRows.map(r => ({
+      ...r,
+      rsiBg: this.rsiColor(r.rsi),
+      trendIcon: r.trend === 'up' ? '↗' : r.trend === 'down' ? '↘' : '→',
+      trendColor: r.trend === 'up' ? '#1d9e5a' : r.trend === 'down' ? '#d03a30' : '#9a9080',
+      sparkColor: r.trend === 'neutral' ? '#9a9080' : '#1d9e5a',
+    }));
+
+    const rsiBadges = [
+      { value: 28, bg: '#2e8050', label: 'Oversold'   },
+      { value: 45, bg: '#688030', label: 'Neutral −'  },
+      { value: 55, bg: '#a07818', label: 'Neutral +'  },
+      { value: 65, bg: '#c45020', label: 'Elevated'   },
+      { value: 75, bg: '#d03020', label: 'Overbought' },
+      { value: 87, bg: '#b01818', label: 'Extended'   },
+    ];
+
+    const sparklines = [
+      { label: 'Strong Uptrend',  path: 'M0,38 C15,30 25,32 38,20 C50,12 62,8 72,5 L80,2',                                               color: '#1d9e5a', labelColor: '#1d9e5a', range: '1D',  change: '+22.59%' },
+      { label: 'Volatile Up',     path: 'M0,35 C8,28 14,32 22,22 C30,14 34,20 42,13 C52,7 62,11 70,7 L80,3',                             color: '#1d9e5a', labelColor: '#1d9e5a', range: '1D',  change: '+13.79%' },
+      { label: 'Consolidation',   path: 'M0,20 C10,22 18,18 28,21 C38,19 46,22 56,19 C66,21 72,20 80,20',                                 color: '#9a9080', labelColor: '#9a9080', range: '1M',  change: '0.00%'  },
+      { label: 'Laggard',         path: 'M0,5 C10,9 20,8 30,14 C40,20 50,24 60,28 C68,31 74,33 80,37',                                   color: '#d03a30', labelColor: '#d03a30', range: '1D',  change: '-6.85%'  },
+    ];
+
+    const navIcons = [
+      { emoji: '📈', label: 'Watchlist'  },
+      { emoji: '🎨', label: 'Themes'    },
+      { emoji: '📚', label: 'Stack'     },
+      { emoji: '⚡', label: 'Catalysts' },
+      { emoji: '📰', label: 'Blog'      },
+      { emoji: '⚡', label: 'Brief'     },
+      { emoji: '🧪', label: 'ETF Lab'   },
+    ];
+
+    const uiIcons = [
+      { label: 'Search',   path: 'M7.5,7.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M10.5,10.5 L14.5,14.5' },
+      { label: 'Refresh',  path: 'M14,9 A6,6 0 1,1 9,3 M9,3 L12,1 M9,3 L7,6' },
+      { label: 'Filter',   path: 'M2,4 H16 M4.5,9 H13.5 M7,14 H11' },
+      { label: 'Bell',     path: 'M9,2 A4,4 0 0,1 13,6 L13,11 L15,13 H3 L5,11 V6 A4,4 0 0,1 9,2 M7.5,13 A1.5,1.5 0 0,0 10.5,13' },
+      { label: 'Arrow Up', path: 'M9,14 L9,4 M5,8 L9,4 L13,8' },
+      { label: 'External', path: 'M8,4 H4 A1,1 0 0,0 3,5 V14 A1,1 0 0,0 4,15 H13 A1,1 0 0,0 14,14 V10 M10,3 H15 M15,3 V8 M15,3 L8,10' },
+      { label: 'Close',    path: 'M4,4 L14,14 M14,4 L4,14' },
+      { label: 'Menu',     path: 'M3,5 H15 M3,9 H15 M3,13 H15' },
+    ];
+
+    return { coreColors, basketColors, watchlistRows, rsiBadges, sparklines, navIcons, uiIcons };
+  }
+}
+</script>
+</body>
+</html>
